@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MexGrid App Studio | #06 Telegram Daily Reward Bot</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <style>
+    body {
+      background:
+        radial-gradient(circle at 12% 8%, rgba(14, 165, 233, 0.25), transparent 42%),
+        radial-gradient(circle at 88% 12%, rgba(99, 102, 241, 0.22), transparent 42%),
+        radial-gradient(circle at 50% 96%, rgba(16, 185, 129, 0.16), transparent 50%),
+        #030712;
+      color: #f1f5f9;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .pulse-dot { animation: pulseDot 1.4s infinite; }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- Mobile-First Company Header -->
+  <header class="sticky top-0 z-40 bg-slate-950/95 backdrop-blur-xl border-b border-sky-500/35 px-3.5 py-2.5 shadow-xl">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-2xl bg-gradient-to-br from-sky-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white font-black text-base sm:text-lg shadow-lg shadow-sky-500/30">
+          <i class="fab fa-telegram-plane"></i>
+        </div>
+        <div class="min-w-0">
+          <div class="text-sm sm:text-base font-black tracking-wide text-white truncate">
+            MEXGRID APP STUDIO
+          </div>
+          <div class="text-[11px] font-bold text-sky-300 truncate">
+            #06 Telegram Daily Reward Bot
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <span class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-extrabold bg-sky-500/20 text-sky-200 border border-sky-400/40">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 pulse-dot"></span> BOT ONLINE
+        </span>
+        <button type="button" onclick="openOfferInbox()" class="px-3 py-1.5 rounded-xl text-[11px] sm:text-xs font-black bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 shadow hover:opacity-95 transition cursor-pointer">
+          <i class="fas fa-tags mr-1"></i> Offer
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Right Side Quick Dock -->
+  <aside class="hidden sm:flex fixed right-3 top-1/2 -translate-y-1/2 z-40 flex-col gap-2 bg-slate-900/95 border border-sky-500/35 p-2 rounded-2xl shadow-2xl">
+    <button type="button" onclick="switchTab('tabBot')" title="Daily Reward Bot" class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-500 to-blue-600 text-white text-sm flex items-center justify-center transition cursor-pointer">
+      <i class="fab fa-telegram-plane"></i>
+    </button>
+    <button type="button" onclick="switchTab('tabWallet')" title="Wallet (Deposit/Withdraw)" class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-600 to-teal-600 text-white text-sm flex items-center justify-center transition cursor-pointer">
+      <i class="fas fa-wallet"></i>
+    </button>
+    <button type="button" onclick="switchTab('tabCommands')" title="Bot Commands & Flow" class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white text-sm flex items-center justify-center transition cursor-pointer">
+      <i class="fas fa-terminal"></i>
+    </button>
+    <button type="button" onclick="openOfferInbox()" title="Offer & Plans" class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 text-sm flex items-center justify-center transition cursor-pointer">
+      <i class="fas fa-tags"></i>
+    </button>
+  </aside>
+
+  <main class="max-w-6xl mx-auto px-3.5 sm:px-4 pt-4">
+
+    <!-- ==================== TAB 1: TELEGRAM DAILY REWARD BOT ==================== -->
+    <section id="tabBot" class="space-y-4">
+
+      <!-- Telegram Bot Hero Banner -->
+      <div class="rounded-3xl bg-gradient-to-br from-sky-600/25 via-blue-700/20 to-indigo-600/20 border border-sky-400/45 p-4 sm:p-6 shadow-2xl">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <span class="inline-block text-[10px] sm:text-[11px] font-extrabold uppercase tracking-wider text-sky-300">
+              MexGrid App Studio • Category #06 Demo
+            </span>
+            <h1 class="text-xl sm:text-3xl font-black text-white mt-1 leading-tight">
+              Automated Telegram Daily Check-In & Reward Bot
+            </h1>
+            <p class="text-xs sm:text-sm text-slate-200 mt-1.5 max-w-2xl leading-relaxed">
+              Reward Telegram users with daily check-in claims, streak multipliers, interactive bot command previews, live claim history, and deposit/withdraw wallet controls.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="claimDailyBotReward()" class="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-lg hover:opacity-95 transition cursor-pointer">
+              <i class="fas fa-gift mr-1"></i> Claim Daily Reward
+            </button>
+            <button type="button" onclick="switchTab('tabWallet')" class="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg hover:opacity-95 transition cursor-pointer">
+              <i class="fas fa-wallet mr-1"></i> Wallet
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-3.5 rounded-2xl bg-slate-950/75 border border-sky-400/25 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+          <span class="text-slate-200 font-semibold">
+            <i class="fas fa-shield-halved text-emerald-400 mr-1"></i>
+            <strong class="text-white">100% Genuine System</strong> • 50% Now & 50% After Delivery
+          </span>
+          <span class="text-amber-300 font-bold">
+            <i class="fas fa-award mr-1"></i> 3-Year Free Support on Delivered Features (New features/add-ons extra)
+          </span>
+        </div>
+      </div>
+
+      <!-- 4 Colorful Bot KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div class="rounded-2xl bg-gradient-to-br from-sky-600/25 to-slate-900 border border-sky-400/45 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-sky-300">BOT BALANCE</span>
+            <i class="fas fa-coins text-sky-400"></i>
+          </div>
+          <div id="kpiBotBal" class="text-lg sm:text-2xl font-black text-white mt-1">$48.00</div>
+          <div class="text-[10px] text-sky-200 mt-0.5">Daily rewards credited</div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-emerald-600/25 to-slate-900 border border-emerald-400/45 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-emerald-300">DAILY STREAK</span>
+            <i class="fas fa-fire text-emerald-400"></i>
+          </div>
+          <div id="kpiBotStreak" class="text-lg sm:text-2xl font-black text-white mt-1">5 Days</div>
+          <div class="text-[10px] text-emerald-200 mt-0.5">Streak bonus active</div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-amber-500/25 to-slate-900 border border-amber-400/45 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-amber-300">NEXT CLAIM</span>
+            <i class="fas fa-gift text-amber-400"></i>
+          </div>
+          <div id="kpiNextReward" class="text-lg sm:text-2xl font-black text-white mt-1">+$3.00</div>
+          <div class="text-[10px] text-amber-200 mt-0.5">Instant check-in credit</div>
+        </div>
+
+        <div class="rounded-2xl bg-gradient-to-br from-indigo-600/25 to-slate-900 border border-indigo-400/45 p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-extrabold text-indigo-300">TOTAL CLAIMS</span>
+            <i class="fas fa-check-double text-indigo-400"></i>
+          </div>
+          <div id="kpiClaimCount" class="text-lg sm:text-2xl font-black text-white mt-1">5 Claims</div>
+          <div class="text-[10px] text-indigo-200 mt-0.5">Bot activity tracked</div>
+        </div>
+      </div>
+
+      <!-- Interactive Telegram Bot Console + Live Claim Feed -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+
+        <!-- Telegram Chat Console -->
+        <div class="lg:col-span-7 rounded-3xl bg-gradient-to-br from-slate-900 via-sky-950/35 to-slate-900 border border-sky-500/40 p-4 sm:p-5 space-y-3.5 shadow-xl">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-300">
+                <i class="fab fa-telegram-plane"></i>
+              </span>
+              <div>
+                <h2 class="text-sm sm:text-base font-black text-white">@DailyRewardBot Console</h2>
+                <div class="text-[10px] text-emerald-300 font-bold">Interactive Bot Simulator</div>
+              </div>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+              READY
+            </span>
+          </div>
+
+          <!-- Chat Bubble Stream -->
+          <div id="botChatStream" class="rounded-2xl bg-slate-950/90 border border-slate-800 p-3.5 space-y-2.5 text-xs max-h-60 overflow-y-auto">
+            <div class="rounded-xl bg-sky-950/60 border border-sky-500/30 p-2.5 text-slate-100">
+              <div class="text-[10px] font-extrabold text-sky-300 mb-0.5">@DailyRewardBot</div>
+              Welcome! Tap <strong>/daily</strong> or click <strong>Claim Daily Reward</strong> below to collect today's check-in reward and grow your streak.
+            </div>
+          </div>
+
+          <!-- Quick Bot Command Buttons -->
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="runBotCommand('/start')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-slate-900 hover:bg-slate-800 text-sky-300 border border-sky-500/35 cursor-pointer">
+              /start
+            </button>
+            <button type="button" onclick="runBotCommand('/daily')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-gradient-to-r from-sky-500 to-blue-600 text-white cursor-pointer">
+              /daily (Claim)
+            </button>
+            <button type="button" onclick="runBotCommand('/balance')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/35 cursor-pointer">
+              /balance
+            </button>
+            <button type="button" onclick="runBotCommand('/streak')" class="px-3 py-1.5 rounded-xl text-[11px] font-black bg-slate-900 hover:bg-slate-800 text-amber-300 border border-amber-500/35 cursor-pointer">
+              /streak
+            </button>
+          </div>
+        </div>
+
+        <!-- Daily Reward Schedule & Live Activity -->
+        <div class="lg:col-span-5 rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950/25 to-slate-900 border border-indigo-500/35 p-4 sm:p-5 flex flex-col justify-between space-y-4">
+          <div>
+            <h3 class="text-sm sm:text-base font-black text-white mb-2.5">
+              <i class="fas fa-calendar-check text-sky-400 mr-2"></i>7-Day Check-In Cycle
+            </h3>
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[10px]">
+              <div class="rounded-xl bg-emerald-500/20 border border-emerald-400/40 p-2 font-black text-emerald-300">D1<br>+$1</div>
+              <div class="rounded-xl bg-emerald-500/20 border border-emerald-400/40 p-2 font-black text-emerald-300">D2<br>+$1.5</div>
+              <div class="rounded-xl bg-emerald-500/20 border border-emerald-400/40 p-2 font-black text-emerald-300">D3<br>+$2</div>
+              <div class="rounded-xl bg-emerald-500/20 border border-emerald-400/40 p-2 font-black text-emerald-300">D4<br>+$2.5</div>
+              <div class="rounded-xl bg-sky-500/25 border border-sky-400/50 p-2 font-black text-white">D5<br>+$3</div>
+              <div class="rounded-xl bg-slate-950 border border-slate-800 p-2 font-bold text-slate-400">D6<br>+$4</div>
+              <div class="rounded-xl bg-amber-500/20 border border-amber-400/40 p-2 font-black text-amber-300">D7<br>+$6</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-extrabold text-slate-300">Recent Bot Events</span>
+              <span class="text-[10px] font-extrabold text-emerald-400">LIVE</span>
+            </div>
+            <div id="botActivityFeed" class="space-y-2 text-xs">
+              <div class="rounded-xl bg-slate-950/85 border border-sky-500/30 px-3 py-2 flex items-center justify-between gap-2">
+                <span class="text-slate-200">Bot webhook & command handler ready</span>
+                <span class="font-extrabold text-sky-400 shrink-0">ONLINE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- English Description Box at the Bottom of Main Page -->
+      <div id="botDescBox" class="rounded-3xl bg-gradient-to-br from-slate-900 via-sky-950/30 to-slate-900 border border-sky-400/45 p-4 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-black text-white">
+            <i class="fas fa-circle-info text-sky-400 mr-2"></i>#06 Telegram Daily Reward Bot — Description Box
+          </h2>
+          <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/45">
+            20% OFF Today • 50% Now / 50% After Delivery
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-gradient-to-br from-sky-600/20 to-slate-950 border border-sky-400/35 p-3.5">
+            <h3 class="text-xs font-black text-sky-300 uppercase">What Type of Bot Is This?</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              A Telegram Daily Reward Bot with daily check-in claims, streak tracking, command responses, and a deposit/withdraw wallet.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-emerald-600/20 to-slate-950 border border-emerald-400/35 p-3.5">
+            <h3 class="text-xs font-black text-emerald-300 uppercase">What Is It Useful For?</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              Keeps Telegram communities active every day with automated reward claims, streak milestones, and clear balance updates.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-indigo-600/20 to-slate-950 border border-indigo-400/35 p-3.5">
+            <h3 class="text-xs font-black text-indigo-300 uppercase">Where Can You Use It?</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              Ideal for Telegram reward communities, token/airdrop groups, daily check-in clubs, and bot-driven promo hubs.
+            </p>
+          </div>
+
+          <div class="rounded-2xl bg-gradient-to-br from-amber-600/20 to-slate-950 border border-amber-400/35 p-3.5">
+            <h3 class="text-xs font-black text-amber-300 uppercase">3-Year Support & Add-Ons</h3>
+            <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">
+              Any bug or issue in delivered features is fixed free for 3 years; brand-new features or extra add-ons are charged separately.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: WALLET (DEPOSIT & WITHDRAW) ==================== -->
+    <section id="tabWallet" class="hidden space-y-4">
+      <div class="rounded-3xl bg-slate-900/95 border border-emerald-500/35 p-4 sm:p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-black text-white">
+              <i class="fas fa-wallet text-emerald-400 mr-2"></i>Bot Wallet — Deposit & Withdraw
+            </h2>
+            <p class="text-xs text-slate-300 mt-0.5">Deposit reward pool funds or withdraw earned daily rewards in demo mode.</p>
+          </div>
+          <div class="px-4 py-2 rounded-2xl bg-emerald-500/20 border border-emerald-400/45 text-right">
+            <div class="text-[10px] font-extrabold uppercase text-emerald-200">Bot Balance</div>
+            <div id="walletTabBal" class="text-lg sm:text-xl font-black text-emerald-300">$48.00</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Deposit -->
+          <div class="rounded-2xl bg-gradient-to-br from-emerald-600/20 via-teal-950/40 to-slate-950 border border-emerald-400/45 p-4 space-y-3">
+            <h3 class="text-base font-black text-emerald-300"><i class="fas fa-arrow-down mr-1.5"></i>Deposit Funds</h3>
+            <div>
+              <label class="text-xs font-bold text-slate-300">Channel</label>
+              <select id="bDepChan" class="w-full mt-1 rounded-xl bg-slate-950 border border-emerald-500/40 px-3 py-2.5 text-xs text-white">
+                <option value="USDT (TRC20 / BEP20)">USDT (TRC20 / BEP20)</option>
+                <option value="UPI / INR Instant">UPI / INR Instant</option>
+                <option value="TON / TRX Wallet">TON / TRX Wallet</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-300">Deposit Amount ($)</label>
+              <input type="number" id="bDepAmt" placeholder="e.g. 40" class="w-full mt-1 rounded-xl bg-slate-950 border border-emerald-500/40 px-3 py-2.5 text-sm text-white" />
+            </div>
+            <button type="button" onclick="doBotDeposit()" class="w-full py-3 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg hover:opacity-95 transition cursor-pointer">
+              <i class="fas fa-plus-circle mr-1"></i> Deposit Now
+            </button>
+          </div>
+
+          <!-- Withdraw -->
+          <div class="rounded-2xl bg-gradient-to-br from-amber-600/20 via-orange-950/40 to-slate-950 border border-amber-400/45 p-4 space-y-3">
+            <h3 class="text-base font-black text-amber-300"><i class="fas fa-arrow-up mr-1.5"></i>Withdraw Rewards</h3>
+            <div>
+              <label class="text-xs font-bold text-slate-300">Payout Channel</label>
+              <select id="bWdChan" class="w-full mt-1 rounded-xl bg-slate-950 border border-amber-500/40 px-3 py-2.5 text-xs text-white">
+                <option value="USDT (TRC20 / BEP20)">USDT (TRC20 / BEP20)</option>
+                <option value="UPI / INR Instant">UPI / INR Instant</option>
+                <option value="TON / TRX Wallet">TON / TRX Wallet</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-bold text-slate-300">Withdraw Amount ($)</label>
+              <input type="number" id="bWdAmt" placeholder="e.g. 15" class="w-full mt-1 rounded-xl bg-slate-950 border border-amber-500/40 px-3 py-2.5 text-sm text-white" />
+            </div>
+            <button type="button" onclick="doBotWithdraw()" class="w-full py-3 rounded-xl text-xs font-black bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 shadow-lg hover:opacity-95 transition cursor-pointer">
+              <i class="fas fa-paper-plane mr-1"></i> Withdraw Now
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">Wallet Deposit, Reward & Withdrawal Ledger</h3>
+          <div id="botWalletLedger" class="space-y-2 text-xs">
+            <div class="rounded-xl bg-slate-950/85 border border-emerald-500/30 px-3.5 py-2.5 flex items-center justify-between">
+              <span class="text-slate-200"><strong class="text-emerald-300">[REWARD]</strong> Opening Demo Bot Balance</span>
+              <span class="font-extrabold text-emerald-400">+$48.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: BOT COMMANDS & ADD-ONS ==================== -->
+    <section id="tabCommands" class="hidden space-y-4">
+      <div class="rounded-3xl bg-slate-900/95 border border-indigo-500/35 p-4 sm:p-6 space-y-4">
+        <h2 class="text-lg sm:text-xl font-black text-white">Bot Commands, Streaks & Add-Ons</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+          <div class="rounded-2xl bg-gradient-to-br from-sky-600/20 to-slate-950 border border-sky-400/40 p-4">
+            <h3 class="text-sm font-black text-sky-300">Slash Commands</h3>
+            <p class="text-xs text-slate-300 mt-1">Supports /start, /daily, /balance, and /streak flows for effortless Telegram usage.</p>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-emerald-600/20 to-slate-950 border border-emerald-400/40 p-4">
+            <h3 class="text-sm font-black text-emerald-300">Daily Streak Logic</h3>
+            <p class="text-xs text-slate-300 mt-1">Tracks consecutive daily claims and scales rewards smoothly.</p>
+          </div>
+          <div class="rounded-2xl bg-gradient-to-br from-amber-600/20 to-slate-950 border border-amber-400/40 p-4">
+            <h3 class="text-sm font-black text-amber-300">Custom Add-Ons</h3>
+            <p class="text-xs text-slate-300 mt-1">Delivered features include 3-year free support; new features/add-ons are charged separately.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Styled App Footer Card (Named After #06 Telegram Daily Reward Bot) -->
+    <footer class="mt-6 rounded-3xl bg-gradient-to-b from-slate-900/95 to-slate-950 border border-sky-500/30 px-5 py-6 text-center shadow-xl">
+      <div class="text-lg font-black text-white tracking-tight">#06 Telegram Daily Reward Bot</div>
+      <div class="text-xs text-slate-400 mt-1">MexGrid App Studio • Daily Check-In, Streaks & Wallet Demo</div>
+      <div class="flex flex-wrap items-center justify-center gap-5 mt-4 text-xs font-bold text-slate-300">
+        <button type="button" onclick="switchTab('tabBot')" class="hover:text-sky-300 transition cursor-pointer">Bot</button>
+        <button type="button" onclick="switchTab('tabWallet')" class="hover:text-emerald-300 transition cursor-pointer">Wallet</button>
+        <button type="button" onclick="openOfferInbox()" class="hover:text-amber-300 transition cursor-pointer">Offer</button>
+        <button type="button" onclick="scrollToBotAbout()" class="hover:text-indigo-300 transition cursor-pointer">About</button>
+      </div>
+      <div class="text-[11px] text-slate-500 mt-4">© 2026 MexGrid App Studio. All Rights Reserved.</div>
+    </footer>
+  </main>
+
+  <!-- ==================== OFFER INBOX POPUP MODAL (Order Now & Pay Now Inside) ==================== -->
+  <div id="offerModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-end sm:items-center justify-center p-3 overflow-y-auto">
+    <div class="w-full max-w-5xl max-h-[92vh] overflow-y-auto rounded-3xl bg-slate-950 border border-sky-500/50 p-5 sm:p-6 relative shadow-2xl">
+      <button type="button" onclick="closeOfferInbox()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-800 hover:bg-slate-700 text-white flex items-center justify-center cursor-pointer">
+        <i class="fas fa-times"></i>
+      </button>
+
+      <div class="pr-10">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/45">
+          20% OFF TODAY • INR (₹) & CRYPTO (USDT) • 3-YEAR FREE SUPPORT
+        </span>
+        <h2 class="text-xl sm:text-2xl font-black text-white mt-2">#06 Telegram Daily Reward Bot — Plans & Offer</h2>
+        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+          <strong class="text-white">Payment Rule:</strong> Pay 50% now and 50% after delivery.
+          <strong class="text-white">3-Year Support Rule:</strong> Any bug or issue in delivered features is fixed free for 3 years; brand-new features or extra add-ons requested later are charged separately.
+        </p>
+      </div>
+
+      <!-- Currency Toggle -->
+      <div class="flex flex-wrap items-center gap-2 mt-4">
+        <span class="text-xs font-bold text-slate-400 mr-1">Checkout Currency:</span>
+        <button type="button" id="currBtnINR" onclick="changeCurrency('INR')" class="px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-sky-500 to-blue-600 text-white cursor-pointer">
+          Pay in INR (₹)
+        </button>
+        <button type="button" id="currBtnCRYPTO" onclick="changeCurrency('CRYPTO')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer">
+          Pay in Crypto (USDT)
+        </button>
+      </div>
+
+      <!-- 3 Thoughtful Tiers for #06 Telegram Bot -->
+      <div id="offerTiersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4"></div>
+
+      <!-- Summary + Order Now & Pay Now -->
+      <div class="mt-5 rounded-2xl bg-gradient-to-r from-slate-900 via-sky-950/35 to-slate-900 border border-sky-500/40 p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <div id="selectedOfferSummary" class="text-xs sm:text-sm font-black text-sky-300"></div>
+          <div class="text-[11px] text-slate-300 mt-0.5">100% Genuine • 50% Now / 50% After Delivery • 3-Year Free Support on Delivered Features</div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="orderSelectedOffer()" class="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-md hover:opacity-95 transition cursor-pointer">
+            <i class="fab fa-whatsapp mr-1"></i> Order Now
+          </button>
+          <button type="button" onclick="paySelectedOffer()" class="px-4 py-2.5 rounded-xl text-xs font-black bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md hover:opacity-95 transition cursor-pointer">
+            <i class="fas fa-qrcode mr-1"></i> Pay Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fallback Pay Modal -->
+  <div id="fallbackPayModal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-3">
+    <div class="w-full max-w-md rounded-3xl bg-slate-950 border border-sky-500/50 p-5 relative shadow-2xl">
+      <button type="button" onclick="closeFallbackPay()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-800 text-white flex items-center justify-center cursor-pointer">
+        <i class="fas fa-times"></i>
+      </button>
+      <span class="inline-block px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/45">
+        PAY GATEWAY HANDOFF
+      </span>
+      <h3 class="text-lg font-black text-white mt-2">Proceed to Pay</h3>
+      <p id="fallbackPayMessage" class="text-xs text-slate-300 mt-2 leading-relaxed"></p>
+      <div class="flex flex-wrap gap-2 mt-4">
+        <button type="button" onclick="orderSelectedOffer()" class="px-4 py-2 rounded-xl text-xs font-black bg-emerald-600 text-white cursor-pointer">
+          <i class="fab fa-whatsapp mr-1"></i> Confirm via WhatsApp
+        </button>
+        <button type="button" onclick="closeFallbackPay()" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-200 cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fixed Bottom Navigation Bar (Demo Sections + Offer Only, NO Order/Pay here) -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur-xl border-t border-sky-500/35 px-2.5 py-2">
+    <div class="max-w-2xl mx-auto grid grid-cols-5 gap-1.5">
+      <button type="button" id="nav_tabBot" onclick="switchTab('tabBot')" class="py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-gradient-to-r from-sky-500 to-blue-600 text-white cursor-pointer">
+        <i class="fab fa-telegram-plane"></i><span>Bot</span>
+      </button>
+      <button type="button" id="nav_tabWallet" onclick="switchTab('tabWallet')" class="py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-slate-900 text-slate-300 hover:text-white cursor-pointer">
+        <i class="fas fa-wallet"></i><span>Wallet</span>
+      </button>
+      <button type="button" id="nav_tabCommands" onclick="switchTab('tabCommands')" class="py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-slate-900 text-slate-300 hover:text-white cursor-pointer">
+        <i class="fas fa-terminal"></i><span>Cmds</span>
+      </button>
+      <button type="button" onclick="scrollToBotAbout()" class="py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-slate-900 text-slate-300 hover:text-white cursor-pointer">
+        <i class="fas fa-info-circle"></i><span>About</span>
+      </button>
+      <button type="button" onclick="openOfferInbox()" class="py-2 px-1 rounded-xl text-[11px] font-black flex flex-col items-center gap-0.5 bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 cursor-pointer">
+        <i class="fas fa-tags"></i><span>Offer</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    const COMPANY_NAME = "MexGrid App Studio";
+    const APP_TITLE = "#06 Telegram Daily Reward Bot";
+    const FALLBACK_WA = "919876543210";
+
+    // Thoughtful Pricing for #06 Telegram Daily Reward Bot (20% OFF applied)
+    const BOT_PLANS = [
+      {
+        id: "basic",
+        name: "Basic",
+        badge: "DAILY CHECK-IN BOT",
+        gradient: "from-sky-600/25 via-blue-950/60 to-slate-900 border-sky-400/50",
+        desc: "Core daily reward command, welcome message & clean bot dashboard.",
+        inrReg: 5250, inrOff: 4200,
+        usdtReg: 70, usdtOff: 56
+      },
+      {
+        id: "middle",
+        name: "Middle",
+        badge: "STREAK & WALLET BOT",
+        gradient: "from-indigo-600/30 via-blue-950/65 to-slate-900 border-indigo-400/60",
+        desc: "Streak multipliers, interactive slash commands, activity feed & deposit/withdraw wallet.",
+        inrReg: 11250, inrOff: 9000,
+        usdtReg: 150, usdtOff: 120
+      },
+      {
+        id: "full",
+        name: "Full",
+        badge: "COMPLETE REWARD BOT SUITE",
+        gradient: "from-emerald-600/25 via-teal-950/60 to-slate-900 border-emerald-400/55",
+        desc: "Full Telegram reward bot experience, 7-day cycle, wallet ledger & order workflow.",
+        inrReg: 17500, inrOff: 14000,
+        usdtReg: 235, usdtOff: 188
+      }
+    ];
+
+    let activeCurrency = "INR";
+    let activePlanId = "middle";
+
+    let botBalance = 48.00;
+    let botStreak = 5;
+    let claimCount = 5;
+
+    function getCurrentDailyReward() {
+      return Number((2.5 + (botStreak % 7) * 0.5).toFixed(2));
+    }
+
+    function formatCurrency(val, mode) {
+      return mode === "INR"
+        ? `₹${Number(val).toLocaleString("en-IN")}`
+        : `${Number(val).toLocaleString("en-US")} USDT`;
+    }
+
+    function getActivePlan() {
+      return BOT_PLANS.find(p => p.id === activePlanId) || BOT_PLANS[1];
+    }
+
+    function changeCurrency(mode) {
+      activeCurrency = mode;
+      const isINR = mode === "INR";
+      document.getElementById("currBtnINR").className = isINR
+        ? "px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-sky-500 to-blue-600 text-white cursor-pointer"
+        : "px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer";
+      document.getElementById("currBtnCRYPTO").className = !isINR
+        ? "px-4 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-sky-500 to-blue-600 text-white cursor-pointer"
+        : "px-4 py-2 rounded-xl text-xs font-extrabold bg-slate-800 text-slate-200 border border-slate-700 cursor-pointer";
+      renderOfferPlans();
+    }
+
+    function choosePlan(id) {
+      activePlanId = id;
+      renderOfferPlans();
+    }
+
+    function renderOfferPlans() {
+      const container = document.getElementById("offerTiersGrid");
+      const plan = getActivePlan();
+      const totalOffer = activeCurrency === "INR" ? plan.inrOff : plan.usdtOff;
+      const halfAmt = totalOffer / 2;
+
+      container.innerHTML = BOT_PLANS.map(item => {
+        const selected = item.id === activePlanId;
+        const inrHalf = item.inrOff / 2;
+        const usdtHalf = item.usdtOff / 2;
+
+        return `
+          <div onclick="choosePlan('${item.id}')" class="rounded-2xl p-4 bg-gradient-to-br ${item.gradient} border transition cursor-pointer flex flex-col justify-between gap-3 ${selected ? "ring-2 ring-white/80 scale-[1.01]" : "opacity-95 hover:opacity-100"}">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-base font-black text-white">${item.name}</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500/25 text-emerald-200 border border-emerald-400/50">20% OFF</span>
+              </div>
+              <div class="text-[10px] font-extrabold text-amber-300 mt-0.5">${item.badge}</div>
+              <p class="text-xs text-slate-200 mt-1.5 leading-relaxed">${item.desc}</p>
+
+              <div class="mt-3 rounded-xl bg-slate-950/80 border border-white/10 p-3 space-y-2">
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-sky-300">INR Rate</div>
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-xs line-through text-slate-400">₹${item.inrReg.toLocaleString("en-IN")}</span>
+                    <span class="text-lg font-black text-emerald-300">₹${item.inrOff.toLocaleString("en-IN")}</span>
+                  </div>
+                  <div class="text-[10px] text-slate-300">50% Now: ₹${inrHalf.toLocaleString("en-IN")} • After Delivery: ₹${inrHalf.toLocaleString("en-IN")}</div>
+                </div>
+
+                <div class="border-t border-slate-800 pt-2">
+                  <div class="text-[10px] font-bold uppercase text-amber-300">Crypto Rate</div>
+                  <div class="flex items-baseline gap-2">
+                    <span class="text-xs line-through text-slate-400">${item.usdtReg} USDT</span>
+                    <span class="text-lg font-black text-amber-300">${item.usdtOff} USDT</span>
+                  </div>
+                  <div class="text-[10px] text-slate-300">50% Now: ${usdtHalf} USDT • After Delivery: ${usdtHalf} USDT</div>
+                </div>
+              </div>
+
+              <div class="text-[11px] text-sky-200 mt-2">
+                3-Year Free Support on Delivered Features (New features/add-ons extra)
+              </div>
+            </div>
+
+            <button type="button" onclick="event.stopPropagation(); choosePlan('${item.id}'); orderSelectedOffer();" class="w-full py-2.5 rounded-xl text-xs font-black transition cursor-pointer ${selected ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-lg" : "bg-slate-950/90 hover:bg-slate-900 text-white border border-white/15"}">
+              Order Now (${item.name})
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("selectedOfferSummary").innerText =
+        `${plan.name} Selected — ${formatCurrency(totalOffer, activeCurrency)} (20% OFF | 50% Now: ${formatCurrency(halfAmt, activeCurrency)} • 50% After Delivery: ${formatCurrency(halfAmt, activeCurrency)})`;
+    }
+
+    function openOfferInbox() {
+      renderOfferPlans();
+      document.getElementById("offerModal").classList.remove("hidden");
+    }
+
+    function closeOfferInbox() {
+      document.getElementById("offerModal").classList.add("hidden");
+    }
+
+    function openFallbackPay(msg) {
+      document.getElementById("fallbackPayMessage").innerText = msg;
+      document.getElementById("fallbackPayModal").classList.remove("hidden");
+    }
+
+    function closeFallbackPay() {
+      document.getElementById("fallbackPayModal").classList.add("hidden");
+    }
+
+    function getParentWa() {
+      try {
+        if (window.parent && window.parent.globalSettings && window.parent.globalSettings.wa) {
+          return String(window.parent.globalSettings.wa).replace(/[^0-9]/g, "") || FALLBACK_WA;
+        }
+      } catch (_) {}
+      return FALLBACK_WA;
+    }
+
+    function orderSelectedOffer() {
+      const plan = getActivePlan();
+      const totalOffer = activeCurrency === "INR" ? plan.inrOff : plan.usdtOff;
+      const halfAmt = totalOffer / 2;
+      const wa = getParentWa();
+
+      const text =
+        `🚀 *NEW ORDER — ${COMPANY_NAME.toUpperCase()}*\n\n` +
+        `📱 *Bot:* ${APP_TITLE}\n` +
+        `📦 *Plan:* ${plan.name} (20% OFF)\n` +
+        `💱 *Currency:* ${activeCurrency === "INR" ? "INR (₹)" : "Crypto (USDT)"}\n` +
+        `💰 *Offer Price:* ${formatCurrency(totalOffer, activeCurrency)}\n` +
+        `💳 *Split:* 50% Now (${formatCurrency(halfAmt, activeCurrency)}) + 50% After Delivery (${formatCurrency(halfAmt, activeCurrency)})\n` +
+        `🛡️ *Support:* 3-Year Free Support on Delivered Features (New features/add-ons charged separately)`;
+
+      try {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage({
+            type: "ORDER_DEMO_PLAN",
+            company: COMPANY_NAME,
+            app: APP_TITLE,
+            plan: plan.name,
+            currency: activeCurrency,
+            amount: totalOffer
+          }, "*");
+        }
+      } catch (_) {}
+
+      window.open(`https://wa.me/${wa}?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function paySelectedOffer() {
+      const plan = getActivePlan();
+      const totalOffer = activeCurrency === "INR" ? plan.inrOff : plan.usdtOff;
+      const halfNow = totalOffer / 2;
+      const label = `${APP_TITLE} — ${plan.name} (${formatCurrency(halfNow, activeCurrency)} 50% Advance of ${formatCurrency(totalOffer, activeCurrency)})`;
+      let handedOff = false;
+
+      try {
+        const frames = [window.parent, window.top].filter(Boolean);
+        for (const frame of frames) {
+          if (typeof frame.openPayModal === "function") {
+            frame.openPayModal(label, halfNow, activeCurrency);
+            handedOff = true;
+            break;
+          }
+          if (typeof frame.openPay === "function") {
+            frame.openPay(label, halfNow, activeCurrency);
+            handedOff = true;
+            break;
+          }
+          if (frame !== window) {
+            frame.postMessage({
+              type: "OPEN_PAY",
+              company: COMPANY_NAME,
+              app: APP_TITLE,
+              plan: plan.name,
+              label: label,
+              amount: halfNow,
+              totalAmount: totalOffer,
+              currency: activeCurrency
+            }, "*");
+          }
+        }
+      } catch (_) {}
+
+      if (!handedOff) {
+        openFallbackPay(
+          `Selected: ${APP_TITLE} (${plan.name} Plan) • 50% Advance Due Now: ${formatCurrency(halfNow, activeCurrency)} (Total Offer: ${formatCurrency(totalOffer, activeCurrency)}). Your parent portal has been signaled via postMessage if hosted inside ${COMPANY_NAME}; you can also confirm via WhatsApp.`
+        );
+      }
+    }
+
+    function syncBotUI() {
+      const nextR = getCurrentDailyReward();
+      document.getElementById("kpiBotBal").innerText = "$" + botBalance.toFixed(2);
+      document.getElementById("walletTabBal").innerText = "$" + botBalance.toFixed(2);
+      document.getElementById("kpiBotStreak").innerText = botStreak + (botStreak === 1 ? " Day" : " Days");
+      document.getElementById("kpiNextReward").innerText = "+$" + nextR.toFixed(2);
+      document.getElementById("kpiClaimCount").innerText = claimCount + (claimCount === 1 ? " Claim" : " Claims");
+    }
+
+    function appendChatBubble(sender, text, isUser = false) {
+      const box = document.getElementById("botChatStream");
+      const el = document.createElement("div");
+      el.className = isUser
+        ? "rounded-xl bg-sky-600/25 border border-sky-400/40 p-2.5 text-white ml-6"
+        : "rounded-xl bg-slate-900 border border-slate-800 p-2.5 text-slate-200 mr-4";
+      el.innerHTML = `<div class="text-[10px] font-extrabold ${isUser ? "text-sky-300" : "text-emerald-300"} mb-0.5">${sender}</div>${text}`;
+      box.appendChild(el);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function addBotFeed(msg, tag, green = true) {
+      const box = document.getElementById("botActivityFeed");
+      const row = document.createElement("div");
+      row.className = `rounded-xl bg-slate-950/85 border ${green ? "border-emerald-500/35" : "border-amber-500/35"} px-3 py-2 flex items-center justify-between gap-2`;
+      row.innerHTML = `<span class="text-slate-200">${msg}</span><span class="font-extrabold ${green ? "text-emerald-400" : "text-amber-400"} shrink-0">${tag}</span>`;
+      box.prepend(row);
+    }
+
+    function addBotLedger(tag, detail, amtStr, isPos = true) {
+      const box = document.getElementById("botWalletLedger");
+      const row = document.createElement("div");
+      row.className = `rounded-xl bg-slate-950/85 border ${isPos ? "border-emerald-500/35" : "border-amber-500/35"} px-3.5 py-2.5 flex items-center justify-between gap-2`;
+      row.innerHTML = `
+        <span class="text-slate-200"><strong class="${isPos ? "text-emerald-300" : "text-amber-300"}">[${tag}]</strong> ${detail}</span>
+        <span class="font-extrabold ${isPos ? "text-emerald-400" : "text-amber-400"} shrink-0">${amtStr}</span>
+      `;
+      box.prepend(row);
+    }
+
+    function claimDailyBotReward() {
+      const reward = getCurrentDailyReward();
+      botBalance += reward;
+      botStreak += 1;
+      claimCount += 1;
+      syncBotUI();
+
+      appendChatBubble("You", "/daily");
+      appendChatBubble("@DailyRewardBot", `Daily check-in claimed! You earned <strong>+$${reward.toFixed(2)}</strong>. Current streak: <strong>${botStreak} days</strong>.`);
+      addBotFeed(`Daily claim +$${reward.toFixed(2)} (Streak ${botStreak}d)`, "CLAIMED", true);
+      addBotLedger("REWARD", `Daily Check-In (Streak ${botStreak}d)`, `+$${reward.toFixed(2)}`, true);
+    }
+
+    function runBotCommand(cmd) {
+      if (cmd === "/daily") {
+        claimDailyBotReward();
+        return;
+      }
+      appendChatBubble("You", cmd);
+      if (cmd === "/start") {
+        appendChatBubble("@DailyRewardBot", "Bot active! Use <strong>/daily</strong> to claim your daily reward, <strong>/balance</strong> to check funds, or <strong>/streak</strong> for streak status.");
+      } else if (cmd === "/balance") {
+        appendChatBubble("@DailyRewardBot", `Your current reward wallet balance is <strong>$${botBalance.toFixed(2)}</strong>.`);
+      } else if (cmd === "/streak") {
+        appendChatBubble("@DailyRewardBot", `Active streak: <strong>${botStreak} days</strong> • Next check-in bonus: <strong>+$${getCurrentDailyReward().toFixed(2)}</strong>.`);
+      }
+    }
+
+    function doBotDeposit() {
+      const amt = Number(document.getElementById("bDepAmt").value);
+      const chan = document.getElementById("bDepChan").value;
+      if (!amt || amt <= 0) {
+        alert("Enter a valid deposit amount.");
+        return;
+      }
+      botBalance += amt;
+      document.getElementById("bDepAmt").value = "";
+      syncBotUI();
+      addBotLedger("DEPOSIT", `Added via ${chan}`, `+$${amt.toFixed(2)}`, true);
+      addBotFeed(`Deposited +$${amt.toFixed(2)} (${chan})`, "DEPOSIT", true);
+    }
+
+    function doBotWithdraw() {
+      const amt = Number(document.getElementById("bWdAmt").value);
+      const chan = document.getElementById("bWdChan").value;
+      if (!amt || amt <= 0 || amt > botBalance) {
+        alert("Enter a valid withdrawal amount within your balance.");
+        return;
+      }
+      botBalance -= amt;
+      document.getElementById("bWdAmt").value = "";
+      syncBotUI();
+      addBotLedger("WITHDRAW", `Sent via ${chan}`, `-$${amt.toFixed(2)}`, false);
+      addBotFeed(`Withdrew -$${amt.toFixed(2)} (${chan})`, "WITHDRAW", false);
+    }
+
+    function scrollToBotAbout() {
+      switchTab("tabBot");
+      setTimeout(() => {
+        document.getElementById("botDescBox")?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+
+    function switchTab(id) {
+      ["tabBot", "tabWallet", "tabCommands"].forEach(tab => {
+        document.getElementById(tab)?.classList.add("hidden");
+        const navBtn = document.getElementById("nav_" + tab);
+        if (navBtn) {
+          navBtn.className = "py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-slate-900 text-slate-300 hover:text-white cursor-pointer";
+        }
+      });
+      document.getElementById(id)?.classList.remove("hidden");
+      const activeNav = document.getElementById("nav_" + id);
+      if (activeNav) {
+        activeNav.className = "py-2 px-1 rounded-xl text-[11px] font-extrabold flex flex-col items-center gap-0.5 bg-gradient-to-r from-sky-500 to-blue-600 text-white cursor-pointer";
+      }
+    }
+
+    syncBotUI();
+    renderOfferPlans();
+  </script>
+</body>
+</html>
